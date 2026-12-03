@@ -408,6 +408,15 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
   const { pathname } = url;
 
+  // La app Android (WebView) llama a este motor desde otro origen.
+  res.setHeader("access-control-allow-origin", "*");
+  res.setHeader("access-control-allow-methods", "GET, POST, DELETE, OPTIONS");
+  res.setHeader("access-control-allow-headers", "content-type");
+  if (req.method === "OPTIONS") {
+    res.writeHead(204).end();
+    return;
+  }
+
   try {
     if (pathname === "/api/health") {
       sendJson(res, 200, { ok: true, version: STATE_VERSION, downloads: tasks.size });

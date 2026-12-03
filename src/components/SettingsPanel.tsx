@@ -3,6 +3,7 @@ import type { EngineSettings } from "../lib/types";
 import { formatSpeed } from "../lib/format";
 import { HardDriveIcon, MoonIcon, RotateIcon, SunIcon, XIcon } from "./Icons";
 import { useFocusTrap } from "../lib/useFocusTrap";
+import { apiBase, setApiBase } from "../lib/api";
 
 interface SettingsPanelProps {
   open: boolean;
@@ -228,6 +229,40 @@ export function SettingsPanel({ open, settings, onChange, onClose, onReset }: Se
               >
                 <SunIcon size={15} />
                 Claro
+              </button>
+            </div>
+          </section>
+
+          <section className="setting">
+            <div className="setting__head">
+              <div>
+                <h3 className="setting__title">Servidor del motor</h3>
+                <p className="setting__desc">
+                  En la app Android, apunta al PC donde corre TURBO DOWNLOADER (por ejemplo
+                  http://192.168.1.47:5180). En escritorio se deja vacío.
+                </p>
+              </div>
+            </div>
+            <div className="field__row" style={{ marginTop: 10 }}>
+              <input
+                className="input"
+                defaultValue={apiBase()}
+                placeholder="http://IP-DEL-PC:5180"
+                aria-label="Dirección del servidor del motor"
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    setApiBase((event.target as HTMLInputElement).value);
+                    window.location.reload();
+                  }
+                }}
+                onChange={(event) => setApiBase(event.target.value)}
+              />
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={() => window.location.reload()}
+              >
+                Conectar
               </button>
             </div>
           </section>

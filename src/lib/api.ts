@@ -35,8 +35,30 @@ export interface ServerSnapshot {
   settings: { speedLimit: number };
 }
 
+const DEFAULT_BASE = "";
+
+/** Base del motor. En escritorio es el mismo origen; en Android se apunta al PC. */
+export function apiBase(): string {
+  try {
+    const saved = window.localStorage.getItem("turbo.api");
+    if (saved) return saved.replace(/\/$/, "");
+  } catch {
+    /* sin almacenamiento */
+  }
+  return DEFAULT_BASE;
+}
+
+export function setApiBase(base: string): void {
+  try {
+    if (base.trim()) window.localStorage.setItem("turbo.api", base.trim().replace(/\/$/, ""));
+    else window.localStorage.removeItem("turbo.api");
+  } catch {
+    /* ignora */
+  }
+}
+
 async function json<T>(input: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(input, init);
+  const res = await fetch(apiBase() + input, init);
   if (!res.ok) {
     const detail = await res.json().catch(() => ({}));
     throw new Error(detail.error ?? `Error ${res.status}`);
@@ -50,7 +72,7 @@ export async function probeBackend(): Promise<boolean> {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 1500);
-    const res = await fetch("/api/health", { signal: controller.signal });
+    const res = await fetch(`${apiBase()}/api/health`, { signal: controller.signal });
     clearTimeout(timer);
     if (!res.ok) return false;
     const data = (await res.json()) as { ok?: boolean };
