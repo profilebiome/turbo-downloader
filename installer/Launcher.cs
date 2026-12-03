@@ -23,6 +23,10 @@ namespace TurboDownloader
         [STAThread]
         private static void Main(string[] args)
         {
+            // GitHub exige TLS 1.2; .NET Framework usa SSL3/TLS1.0 por defecto.
+            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+            ServicePointManager.Expect100Continue = false;
+
             string checkOut = null;
             foreach (string arg in args)
             {

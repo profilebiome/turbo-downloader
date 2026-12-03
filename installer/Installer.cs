@@ -74,11 +74,9 @@ namespace TurboDownloader
                 File.Delete(zip);
 
                 string config = Path.Combine(target, "config.json");
-                if (!File.Exists(config))
-                {
-                    string json = "{\"version\":\"" + AppVersion + "\",\"update\":\"" + UpdateSource + "\"}";
-                    File.WriteAllText(config, json);
-                }
+                // Configuración de producto: se reescribe en cada instalación/actualización.
+                string json = "{\"version\":\"" + AppVersion + "\",\"update\":\"" + UpdateSource + "\"}";
+                File.WriteAllText(config, json);
 
                 string exe = Path.Combine(target, "Turbo Downloader.exe");
                 CreateShortcut(
