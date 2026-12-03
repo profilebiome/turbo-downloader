@@ -1,0 +1,6 @@
+{
+  "version": "1.1.0",
+  "notes": "Tipografía más grande, instalador .exe con actualización automática y recuadros de descarga.",
+  "windows": "https://github.com/profilebiome/turbo-downloader/releases/latest/download/TurboDownloader-Setup.exe",
+  "required": false
+}

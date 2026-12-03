@@ -15,7 +15,7 @@ namespace TurboDownloader
         private const string AppVersion = "1.1.0";
         // Cambia esta URL por la de tu repositorio cuando lo subas a GitHub.
         private const string UpdateSource =
-            "https://raw.githubusercontent.com/USUARIO/REPO/main/version.json";
+            "https://raw.githubusercontent.com/profilebiome/turbo-downloader/main/version.json";
         private static readonly string DefaultDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Turbo Downloader");

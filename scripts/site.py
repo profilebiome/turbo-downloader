@@ -40,6 +40,10 @@ def main() -> None:
         if src.exists():
             shutil.copy2(src, SITE / icon)
 
+    version = ROOT / "version.json"
+    if version.exists():
+        shutil.copy2(version, SITE / "version.json")
+
     shot = SHOTS / "01-inicio.png"
     if shot.exists():
         shutil.copy2(shot, SITE / "app-shot.png")
