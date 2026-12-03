@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SERVER = ROOT / "server"
 HTML = DIST / "TurboDownloader.html"
-OUT = ROOT / "public" / "downloads"
+OUT = ROOT / "artifacts"
 OUT.mkdir(parents=True, exist_ok=True)
 
 if not HTML.exists() or not (DIST / "index.html").exists():

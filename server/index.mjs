@@ -370,6 +370,25 @@ async function readBody(req) {
   }
 }
 
+async function sendFile(res, file, download) {
+  try {
+    const data = await fsp.readFile(file);
+    const headers = {
+      "content-type": MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream",
+      "content-length": data.length,
+      "cache-control": "no-cache",
+    };
+    if (download) {
+      headers["content-disposition"] = `attachment; filename="${path.basename(file)}"`;
+    }
+    res.writeHead(200, headers);
+    res.end(data);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function serveStatic(res, pathname) {
   const safe = path.normalize(pathname).replace(/^(\.\.[/\\])+/, "");
   let file = path.join(ROOT, safe);
@@ -564,6 +583,12 @@ const server = http.createServer(async (req, res) => {
       scheduleSave();
       sendJson(res, 200, settings);
       return;
+    }
+
+    // Los paquetes descargables también se sirven desde el motor.
+    if (pathname.startsWith("/downloads/")) {
+      const file = path.join(path.resolve("artifacts"), path.normalize(pathname.slice("/downloads/".length)));
+      if (file.startsWith(path.resolve("artifacts")) && (await sendFile(res, file, true))) return;
     }
 
     if (pathname.startsWith("/api/")) {

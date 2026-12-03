@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-FILES = ROOT / "public" / "downloads"
+FILES = ROOT / "artifacts"
 SHOTS = ROOT / ".thinkrail" / "shots"
 
 

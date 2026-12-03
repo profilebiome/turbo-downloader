@@ -12,7 +12,7 @@ SERVER = ROOT / "server"
 INSTALLER = ROOT / "installer"
 ASSETS = ROOT / "assets"
 BUILD = ROOT / "build" / "installer"
-OUT = ROOT / "public" / "downloads"
+OUT = ROOT / "artifacts"
 
 CSC = Path(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
 ICON = ASSETS / "installer.ico"

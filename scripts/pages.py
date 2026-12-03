@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DOCS = ROOT / "docs"
-FILES = ROOT / "public" / "downloads"
+FILES = ROOT / "artifacts"
 RELEASE = "https://github.com/profilebiome/turbo-downloader/releases/latest/download"
 
 

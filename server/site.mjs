@@ -5,7 +5,7 @@ import path from "node:path";
 
 const PORT = Number(process.env.SITE_PORT ?? 5190);
 const SITE = path.resolve("site");
-const FILES = path.resolve("public/downloads");
+const FILES = path.resolve("artifacts");
 const APP = path.resolve("dist");
 
 const MIME = {

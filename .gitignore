@@ -6,7 +6,7 @@ build
 .DS_Store
 .vite
 downloads
-public/downloads
+artifacts
 site/index.html
 site/app-shot.png
 site/version-test.json
