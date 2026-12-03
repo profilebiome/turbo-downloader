@@ -1,0 +1,31 @@
+{
+  "name": "turbo-downloader",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --port 5181",
+    "serve": "node server/index.mjs",
+    "audit": "node scripts/audit.mjs",
+    "bench": "node scripts/bench.mjs",
+    "package": "node scripts/package.mjs && python scripts/artifacts.py",
+    "site": "node server/site.mjs",
+    "landing": "python scripts/site.py"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

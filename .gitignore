@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.thinkrail
+*.local
+.DS_Store
+.vite
+downloads
+public/downloads
+site/index.html
+site/app-shot.png
+site/version-test.json

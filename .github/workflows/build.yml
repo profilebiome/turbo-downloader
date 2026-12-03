@@ -1,0 +1,85 @@
+name: Compilar TURBO DOWNLOADER
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Instalador .exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar la interfaz
+        run: npm run build
+
+      - name: Generar HTML autónomo
+        run: node scripts/package.mjs
+
+      - name: Iconos
+        run: |
+          pip install pillow
+          python scripts/icons.py
+
+      - name: Compilar instalador .exe
+        run: python scripts/build-installer.py
+
+      - name: Paquetes Windows/Linux
+        run: python scripts/artifacts.py
+
+      - name: Generar página de descarga
+        run: |
+          python scripts/site.py
+          python -c "import json,pathlib; print(json.dumps(json.load(open('site/version.json')), ensure_ascii=False))"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: turbo-downloader-windows
+          path: |
+            public/downloads/TurboDownloader-Setup.exe
+            public/downloads/turbo-downloader-linux.tar.gz
+            site/version.json
+
+  release:
+    name: Publicar release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: turbo-downloader-windows
+          path: dist-artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-artifacts/TurboDownloader-Setup.exe
+            dist-artifacts/turbo-downloader-linux.tar.gz
+            dist-artifacts/version.json
+
+  # APK: pendiente. Necesita un proyecto Android (Capacitor) y el SDK.
+  # android:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-java@v4
+  #       with: { distribution: temurin, java-version: 17 }
+  #     - uses: android-actions/setup-android@v3
+  #     - run: npm ci && npm run build
+  #     - run: npx cap add android && npx cap sync android
+  #     - run: cd android && ./gradlew assembleRelease

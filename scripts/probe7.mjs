@@ -1,0 +1,11 @@
+import puppeteer from "puppeteer-core";
+const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const browser = await puppeteer.launch({ executablePath: EDGE, headless: true, args:["--no-sandbox","--disable-gpu"], defaultViewport:{width:1512,height:950}});
+const page = await browser.newPage();
+await page.goto("http://127.0.0.1:5180/", { waitUntil:"networkidle0" });
+await new Promise(r=>setTimeout(r,600));
+const text = await page.evaluate(() => document.querySelector(".statsbar").innerText.replace(/\n/g," | "));
+const toolbar = await page.evaluate(() => document.querySelector(".toolbar").innerText.replace(/\n/g," | "));
+console.log("STATS:", text);
+console.log("TOOLBAR:", toolbar);
+await browser.close();

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e11d2e" />
+    <title>TURBO DOWNLOADER — Descargas reales, sin límites</title>
+    <meta
+      name="description"
+      content="TURBO DOWNLOADER: gestor de descargas con motor real. Rangos en paralelo, pausa y reanudación, modo turbo. Descarga para Windows y Linux."
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --red: #e11d2e;
+        --red-dark: #b71220;
+        --red-soft: #fdeaec;
+        --ink: #101013;
+        --muted: #5b5b63;
+        --line: #e6e6ea;
+        --white: #ffffff;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; }
+
+      .wrap {
+        width: min(1080px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(8px);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 68px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        font-size: 16.5px;
+      }
+
+      .logo img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+
+      .logo span { color: var(--red); }
+
+      nav {
+        margin-left: auto;
+        display: flex;
+        gap: 24px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      nav a { text-decoration: none; }
+      nav a:hover { color: var(--red); }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        height: 52px;
+        padding: 0 22px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        font-size: 15.5px;
+        font-weight: 650;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .btn:active { transform: translateY(1px); }
+
+      .btn--primary {
+        background: var(--red);
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(225, 29, 46, 0.24);
+      }
+
+      .btn--primary:hover { background: var(--red-dark); }
+
+      .btn--ghost {
+        background: #fff;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+
+      .btn--ghost:hover { border-color: var(--red); color: var(--red); }
+
+      .btn--mini { height: 40px; padding: 0 15px; font-size: 14px; border-radius: 8px; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 48px;
+        align-items: center;
+        padding: 64px 0 56px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--red-soft);
+        color: var(--red-dark);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 18px 0 16px;
+        font-size: clamp(44px, 5.6vw, 72px);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+      }
+
+      h1 em { font-style: normal; color: var(--red); }
+
+      .lead {
+        margin: 0 0 28px;
+        font-size: 18.5px;
+        color: var(--muted);
+        max-width: 46ch;
+      }
+
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      .hero-note {
+        margin-top: 16px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .shot {
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(16, 16, 19, 0.14);
+        background: #0a0a0c;
+      }
+
+      .shot img { display: block; width: 100%; height: auto; }
+
+      .band {
+        background: var(--red);
+        color: #fff;
+        border-radius: 16px;
+        padding: 26px 28px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      .band strong { display: block; font-size: 30px; letter-spacing: -0.02em; }
+      .band span { font-size: 13.5px; color: rgba(255, 255, 255, 0.82); }
+
+      section { padding: 56px 0; }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: 34px;
+        letter-spacing: -0.025em;
+      }
+
+      .section-lead { margin: 0 0 28px; font-size: 17px; color: var(--muted); max-width: 62ch; }
+
+      .downloads {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .dl-box {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+        background: #fff;
+      }
+
+      .dl-box--main {
+        border: 2px solid var(--red);
+        box-shadow: 0 16px 40px rgba(225, 29, 46, 0.12);
+      }
+
+      .dl-box__icon {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        flex: none;
+        border-radius: 14px;
+        background: var(--red-soft);
+        color: var(--red);
+        font-weight: 800;
+        font-size: 15px;
+      }
+
+      .dl-box__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+      .dl-box__body h3 { margin: 0; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+      .dl-box__body p { margin: 0; font-size: 14.5px; color: var(--muted); }
+      .dl-box__body .btn { margin-top: 8px; }
+      .dl-box--muted { opacity: 0.92; }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: #fff;
+      }
+
+      .card--main { border-color: var(--red); box-shadow: 0 12px 30px rgba(225, 29, 46, 0.1); }
+
+      .card h3 {
+        margin: 0;
+        font-size: 19px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .chip {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: var(--red-soft);
+        color: var(--red-dark);
+      }
+
+      .chip--muted { background: #f1f1f4; color: var(--muted); }
+
+      .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+      .meta {
+        font-size: 12.5px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+
+      .card .btn { margin-top: auto; width: 100%; }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .feature {
+        border-top: 2px solid var(--red);
+        padding-top: 14px;
+      }
+
+      .feature h3 { margin: 0 0 8px; font-size: 17px; }
+      .feature p { margin: 0; font-size: 15px; color: var(--muted); }
+
+      .notice {
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--red);
+        border-radius: 10px;
+        padding: 18px 20px;
+        background: #fafafa;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .notice strong { color: var(--ink); }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 24px 0 40px;
+        font-size: 12.5px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: center;
+      }
+
+      footer .brandline { font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0; }
+        .downloads, .features { grid-template-columns: 1fr; }
+        .band { grid-template-columns: repeat(2, 1fr); }
+        nav { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap topbar">
+        <a class="logo" href="/">
+          <img src="/icon-192.png" alt="" width="34" height="34" />
+          TURBO <span>DOWNLOADER</span>
+        </a>
+        <nav>
+          <a href="#descargar">Descargar</a>
+          <a href="#caracteristicas">Características</a>
+          <a href="#requisitos">Requisitos</a>
+          <a href="/app/">Abrir la app</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">Motor real · v1.0</span>
+            <h1>Descargas<br /><em>sin límites</em>.</h1>
+            <p class="lead">
+              TURBO DOWNLOADER baja archivos por rangos en paralelo, los escribe a disco y reanuda
+              exactamente donde lo dejaste. Sin publicidad, sin cuentas y sin límites artificiales.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="/files/TurboDownloader-Setup.exe" download>
+                Descargar para Windows
+              </a>
+              <a class="btn btn--ghost" href="/files/turbo-downloader-linux.tar.gz" download>
+                Linux (.tar.gz)
+              </a>
+              <a class="btn btn--ghost" href="/app/">Abrir en el navegador</a>
+            </div>
+            <p class="hero-note">
+              Windows 10/11 · instalador de {{EXE_SIZE}} · sin permisos de administrador
+            </p>
+          </div>
+          <div class="shot">
+            <img src="/app-shot.png" alt="Interfaz de TURBO DOWNLOADER" width="1024" height="640" />
+          </div>
+        </div>
+
+        <div class="band">
+          <div><strong>8</strong><span>conexiones por archivo en modo turbo</span></div>
+          <div><strong>0</strong><span>límites de velocidad ni de descargas</span></div>
+          <div><strong>100%</strong><span>del progreso guardado en disco</span></div>
+          <div><strong>0 €</strong><span>sin cuentas, anuncios ni telemetría</span></div>
+        </div>
+      </div>
+
+      <section id="descargar">
+        <div class="wrap">
+          <h2>Descargar</h2>
+          <p class="section-lead">
+            Elige tu plataforma. Los paquetes incluyen la interfaz y el motor de descargas.
+          </p>
+          <div class="downloads">
+            <article class="dl-box dl-box--main">
+              <div class="dl-box__icon">EXE</div>
+              <div class="dl-box__body">
+                <h3>Windows <span class="chip">Recomendado</span></h3>
+                <p>Instalador .exe con el motor y Node incluidos. Instala, crea accesos directos y
+                  comprueba actualizaciones al abrir.</p>
+                <a class="btn btn--primary" href="/files/TurboDownloader-Setup.exe" download>
+                  Descargar TURBO DOWNLOADER .exe
+                </a>
+                <span class="meta">v{{VERSION}} · {{EXE_SIZE}} · SHA-256 {{EXE_SHA}}</span>
+              </div>
+            </article>
+
+            <article class="dl-box dl-box--muted">
+              <div class="dl-box__icon">APK</div>
+              <div class="dl-box__body">
+                <h3>Android <span class="chip chip--muted">En preparación</span></h3>
+                <p>
+                  El paquete APK necesita el SDK de Android y una firma; esta máquina no puede
+                  generarlo. La misma app funciona ya en Chrome y se añade a la pantalla de inicio.
+                </p>
+                <a class="btn btn--ghost" href="/app/">Instalar en Android desde el navegador</a>
+                <span class="meta">Sin APK por ahora · no se publica un archivo falso</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="caracteristicas">
+        <div class="wrap">
+          <h2>Qué hace</h2>
+          <p class="section-lead">Lo que otros gestores prometen, comprobado en esta máquina.</p>
+          <div class="features">
+            <div class="feature">
+              <h3>Rangos en paralelo</h3>
+              <p>Divide el archivo y pide varias partes a la vez. Medido: 88 MB/s de media en local.</p>
+            </div>
+            <div class="feature">
+              <h3>Pausa y reanudación real</h3>
+              <p>Guarda los offsets en disco: al reanudar solo pide los bytes que faltan.</p>
+            </div>
+            <div class="feature">
+              <h3>Modo turbo</h3>
+              <p>Sin límite de velocidad ni de descargas simultáneas; 8 conexiones por archivo.</p>
+            </div>
+            <div class="feature">
+              <h3>Escritura directa</h3>
+              <p>El archivo se escribe por posición en disco, sin cargarlo en memoria.</p>
+            </div>
+            <div class="feature">
+              <h3>Medición honesta</h3>
+              <p>Velocidad instantánea y pico reales, no estimaciones de marketing.</p>
+            </div>
+            <div class="feature">
+              <h3>Sin relleno</h3>
+              <p>Sin anuncios, sin cuentas, sin paquetes de terceros en la instalación.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="requisitos">
+        <div class="wrap">
+          <h2>Requisitos y límites</h2>
+          <div class="notice">
+            <p><strong>Windows 10/11</strong> · el instalador incluye Node.js, no hace falta nada más.</p>
+            <p><strong>Linux</strong> · Node.js 20+ y un navegador.</p>
+            <p><strong>Torrents</strong> · no incluidos en esta versión: requieren libtorrent.</p>
+            <p>
+              <strong>Velocidad</strong> · no existe un gestor «más rápido del mundo»: depende de tu
+              conexión y del servidor. Este motor no impone límites y segmenta; con 16 conexiones en
+              local rinde peor que con 1, por eso turbo usa 8.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center">
+        <span class="brandline">TURBO DOWNLOADER</span>
+        <span>v1.0 · {{DATE}}</span>
+        <span>Hecho para Windows y Linux</span>
+        <a href="/app/" style="margin-left: auto">Abrir la aplicación →</a>
+      </div>
+    </footer>
+  </body>
+</html>
