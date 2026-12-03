@@ -73,10 +73,10 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist-artifacts/TurboDownloader-Setup.exe
-            dist-artifacts/turbo-downloader-linux.tar.gz
+            dist-artifacts/artifacts/TurboDownloader-Setup.exe
+            dist-artifacts/artifacts/turbo-downloader-linux.tar.gz
             dist-artifacts/TurboDownloader.apk
-            dist-artifacts/version.json
+            dist-artifacts/site/version.json
 
   android:
     name: APK Android
