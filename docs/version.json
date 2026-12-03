@@ -1,6 +1,7 @@
 {
-  "version": "1.1.0",
-  "notes": "Tipografía más grande, instalador .exe con actualización automática y recuadros de descarga.",
+  "version": "1.2.0",
+  "notes": "APK Android, conexión al motor del PC, página en negro y rojo.",
   "windows": "https://github.com/profilebiome/turbo-downloader/releases/latest/download/TurboDownloader-Setup.exe",
+  "android": "https://github.com/profilebiome/turbo-downloader/releases/latest/download/TurboDownloader.apk",
   "required": false
 }

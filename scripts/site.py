@@ -25,12 +25,15 @@ def main() -> None:
     template = (SITE / "template.html").read_text(encoding="utf-8")
     exe_size, exe_sha = info("TurboDownloader-Setup.exe")
     lin_size, lin_sha = info("turbo-downloader-linux.tar.gz")
+    apk_size, apk_sha = info("TurboDownloader.apk")
 
     html = (
         template.replace("{{EXE_SIZE}}", exe_size)
         .replace("{{EXE_SHA}}", exe_sha)
         .replace("{{LINUX_SIZE}}", lin_size)
         .replace("{{LINUX_SHA}}", lin_sha)
+        .replace("{{APK_SIZE}}", apk_size)
+        .replace("{{APK_SHA}}", apk_sha)
         .replace("{{DATE}}", date.today().isoformat())
     )
     (SITE / "index.html").write_text(html, encoding="utf-8")
