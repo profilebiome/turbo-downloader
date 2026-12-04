@@ -440,7 +440,7 @@ export default function App() {
       <AddDialog
         open={addOpen}
         turbo={settings.turbo}
-        realBackend={engine.mode === "real"}
+        realBackend={engine.mode === "real" || engine.mode === "native"}
         onClose={() => setAddOpen(false)}
         onAdd={handleAdd}
       />

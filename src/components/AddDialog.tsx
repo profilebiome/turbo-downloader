@@ -137,7 +137,7 @@ export function AddDialog({ open, turbo, realBackend = false, onClose, onAdd }: 
             </h2>
             <p className="dialog__subtitle">
               {realBackend
-                ? `${turbo ? 8 : 4} conexiones reales por archivo · escritura en disco`
+                ? "Descarga real · se guarda en la carpeta Downloads"
                 : `${turbo ? 32 : 16} conexiones por archivo · reanudación automática`}
             </p>
           </div>

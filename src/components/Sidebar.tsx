@@ -21,7 +21,7 @@ import type { ComponentType, SVGProps } from "react";
 type IconType = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
 
 interface SidebarProps {
-  mode: "unknown" | "real" | "demo";
+  mode: "unknown" | "real" | "demo" | "native";
   downloads: Download[];
   filter: Filter;
   open: boolean;
@@ -145,9 +145,11 @@ export function Sidebar({ mode, downloads, filter, open, onFilter, onClose }: Si
         <span>
           {mode === "real"
             ? "Motor real"
-            : mode === "demo"
-              ? "Modo demo · sin servidor"
-              : "Conectando…"}{" "}
+            : mode === "native"
+              ? "Motor Android"
+              : mode === "demo"
+                ? "Modo demo · sin servidor"
+                : "Conectando…"}{" "}
           · v{APP_VERSION}
         </span>
       </div>

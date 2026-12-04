@@ -1,6 +1,6 @@
 {
-  "version": "1.2.1",
-  "notes": "APK Android, conexión al motor del PC, página en negro y rojo.",
+  "version": "1.3.0",
+  "notes": "Descargas reales en Android con el gestor del sistema, version visible y correcciones.",
   "windows": "https://github.com/profilebiome/turbo-downloader/releases/latest/download/TurboDownloader-Setup.exe",
   "android": "https://github.com/profilebiome/turbo-downloader/releases/latest/download/TurboDownloader.apk",
   "required": false

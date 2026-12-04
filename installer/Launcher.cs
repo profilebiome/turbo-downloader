@@ -14,7 +14,7 @@ namespace TurboDownloader
     // comprueba actualizaciones y queda en la bandeja del sistema.
     internal static class Launcher
     {
-        internal const string AppVersion = "1.2.1";
+        internal const string AppVersion = "1.3.0";
         private const int Port = 5180;
         private static readonly string BaseUrl = "http://127.0.0.1:" + Port + "/";
         private static Process engine;

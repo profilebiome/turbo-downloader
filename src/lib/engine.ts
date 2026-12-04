@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isNativeAndroid, useNativeEngine } from "./nativeEngine";
 import {
   createTask,
   deleteTask,
@@ -395,7 +396,7 @@ function persist(state: EngineState): void {
   }
 }
 
-export type EngineMode = "unknown" | "real" | "demo";
+export type EngineMode = "unknown" | "real" | "demo" | "native";
 
 const SERVER_STATUSES = new Set([
   "queued",
@@ -474,8 +475,15 @@ export function useDownloadEngine(): EngineApi {
   const modeRef = useRef(mode);
   modeRef.current = mode;
 
-  // ¿Hay motor real detrás? Si no, la app funciona en modo demostración.
+  const nativeEngine = useNativeEngine(mode === "native");
+
+  // Android usa el gestor de descargas del sistema; el PC usa el motor local.
   useEffect(() => {
+    if (isNativeAndroid()) {
+      setState((prev) => ({ ...prev, downloads: [] }));
+      setMode("native");
+      return;
+    }
     let cancelled = false;
     probeBackend().then((ok) => {
       if (cancelled) return;
@@ -808,6 +816,25 @@ export function useDownloadEngine(): EngineApi {
       }),
     );
   }, []);
+
+  if (mode === "native") {
+    return {
+      ...state,
+      mode,
+      downloads: nativeEngine.downloads,
+      add: async (input: NewDownloadInput) =>
+        nativeEngine.add({ url: input.url, name: input.name }),
+      pause: nativeEngine.pause,
+      resume: nativeEngine.resume,
+      remove: nativeEngine.remove,
+      retry: nativeEngine.retry,
+      pauseAll: nativeEngine.pauseAll,
+      resumeAll: nativeEngine.resumeAll,
+      clearCompleted: nativeEngine.clearCompleted,
+      updateSettings,
+      resetDemo: () => {},
+    };
+  }
 
   return {
     ...state,
