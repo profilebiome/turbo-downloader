@@ -18,7 +18,7 @@ CSC = Path(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
 ICON = ASSETS / "installer.ico"
 NODE = shutil.which("node")
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 
 def fail(message: str) -> None:

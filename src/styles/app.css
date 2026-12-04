@@ -662,6 +662,26 @@ ul {
     var(--bg);
 }
 
+.update-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+
+.update-bar .btn--sm {
+  height: 32px;
+  background: #fff;
+  color: var(--accent);
+  border-color: #fff;
+  font-weight: 700;
+}
+
 .app__chrome {
   display: flex;
   flex-direction: column;

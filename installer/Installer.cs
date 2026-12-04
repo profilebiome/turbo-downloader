@@ -12,7 +12,7 @@ namespace TurboDownloader
     internal static class Installer
     {
         private const string Product = "TURBO DOWNLOADER";
-        private const string AppVersion = "1.3.0";
+        private const string AppVersion = "1.3.1";
         // Cambia esta URL por la de tu repositorio cuando lo subas a GitHub.
         private const string UpdateSource =
             "https://raw.githubusercontent.com/profilebiome/turbo-downloader/main/version.json";

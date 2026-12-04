@@ -9,6 +9,7 @@ import { AddDialog } from "./components/AddDialog";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { Toasts, type ToastItem } from "./components/Toasts";
 import { StatsBar } from "./components/StatsBar";
+import { checkForUpdate, installUpdate, type AvailableUpdate } from "./lib/update";
 
 const FILTER_LABEL: Record<Exclude<Filter, `category:${string}`>, string> = {
   all: "Descargas",
@@ -54,6 +55,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [update, setUpdate] = useState<AvailableUpdate | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
   const toastId = useRef(1);
@@ -62,6 +64,10 @@ export default function App() {
   const didAutoSelect = useRef(false);
 
   const modalOpen = addOpen || settingsOpen;
+
+  useEffect(() => {
+    void checkForUpdate().then(setUpdate);
+  }, []);
 
   const pushToast = useCallback((toast: Omit<ToastItem, "id">) => {
     const id = toastId.current++;
@@ -341,6 +347,30 @@ export default function App() {
 
   return (
     <div className={`app${selected ? " has-detail" : ""}${sidebarOpen ? " sidebar-open" : ""}`}>
+      {update && (
+        <div className="update-bar" role="status">
+          <span>
+            Nueva versión v{update.version} disponible · descargas más rápidas y correcciones
+          </span>
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            onClick={() => {
+              void installUpdate(update.url)
+                .then(() => pushToast({ tone: "info", title: "Descargando actualización" }))
+                .catch(() =>
+                  pushToast({
+                    tone: "error",
+                    title: "No se pudo actualizar",
+                    text: "Comprueba la conexión e inténtalo de nuevo.",
+                  }),
+                );
+            }}
+          >
+            Actualizar
+          </button>
+        </div>
+      )}
       <div className="app__chrome" inert={modalOpen || undefined}>
         <Header
           limit={settings.speedLimit}

@@ -41,6 +41,14 @@ jobs:
       - name: Paquetes Windows/Linux
         run: python scripts/artifacts.py
 
+      - name: Firmar el instalador
+        shell: powershell
+        run: |
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kitsin\*d\signtool.exe" | Select-Object -Last 1
+          & $signtool.FullName sign /f installer/turbo-codesign.pfx /p TurboDl2026 /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 artifacts/TurboDownloader-Setup.exe
+          $secure = ConvertTo-SecureString 'TurboDl2026' -Force -AsPlainText
+          Import-PfxCertificate -FilePath installer/turbo-codesign.pfx -CertStoreLocation Cert:\CurrentUser\My -Password $secure | ForEach-Object { Export-Certificate -Cert $_ -FilePath artifacts/TurboDownloader.cer | Out-Null }
+
       - name: Generar página de descarga
         run: |
           python scripts/site.py
@@ -52,6 +60,7 @@ jobs:
           path: |
             artifacts/TurboDownloader-Setup.exe
             artifacts/turbo-downloader-linux.tar.gz
+            artifacts/TurboDownloader.cer
             site/version.json
 
   release:
@@ -75,6 +84,7 @@ jobs:
           files: |
             dist-artifacts/artifacts/TurboDownloader-Setup.exe
             dist-artifacts/artifacts/turbo-downloader-linux.tar.gz
+            dist-artifacts/artifacts/TurboDownloader.cer
             dist-artifacts/TurboDownloader.apk
             dist-artifacts/site/version.json
 
@@ -109,14 +119,14 @@ jobs:
       - name: Sincronizar Capacitor
         run: npx cap sync android
 
-      - name: Compilar APK (debug)
+      - name: Compilar APK firmada (release)
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
 
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk TurboDownloader.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk TurboDownloader.apk
 
       - uses: actions/upload-artifact@v4
         with:
