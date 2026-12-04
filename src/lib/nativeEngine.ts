@@ -4,10 +4,11 @@ import type { CategoryId, Download, Priority } from "./types";
 
 interface NativeItem {
   id: string;
-  status: number;
+  status: string;
   received: number;
   size: number;
-  reason: number;
+  path?: string;
+  error?: string | null;
 }
 
 interface TurboDownloaderPlugin {
@@ -17,13 +18,6 @@ interface TurboDownloaderPlugin {
 }
 
 const plugin = registerPlugin<TurboDownloaderPlugin>("TurboDownloader");
-
-// Códigos de android.app.DownloadManager
-const PENDING = 1;
-const RUNNING = 2;
-const PAUSED = 4;
-const SUCCESSFUL = 8;
-const FAILED = 16;
 
 const STORAGE_KEY = "turbo.native.tasks.v1";
 const HISTORY_LIMIT = 48;
@@ -166,16 +160,17 @@ export function useNativeEngine(enabled: boolean): NativeEngine {
             const speed = Math.max(0, (item.received - before.received) / dt);
             previous.current.set(task.nativeId, { received: item.received, at: now });
 
-            let status: Download["status"] = task.status;
-            let error: string | null = null;
-            if (item.status === RUNNING) status = "downloading";
-            else if (item.status === PENDING) status = "queued";
-            else if (item.status === PAUSED) status = "paused";
-            else if (item.status === SUCCESSFUL) status = "completed";
-            else if (item.status === FAILED) {
-              status = "error";
-              error = `El sistema detuvo la descarga (código ${item.reason}).`;
-            }
+            const known: Download["status"][] = [
+              "queued",
+              "downloading",
+              "paused",
+              "completed",
+              "error",
+            ];
+            const status: Download["status"] = known.includes(item.status as Download["status"])
+              ? (item.status as Download["status"])
+              : task.status;
+            const error = status === "error" ? item.error ?? "La descarga falló." : null;
 
             return {
               ...task,
@@ -204,7 +199,7 @@ export function useNativeEngine(enabled: boolean): NativeEngine {
 
   const add = async (input: { url: string; name?: string }): Promise<Download> => {
     const name = input.name?.trim() || nameFromUrl(input.url);
-    const { id: nativeId } = await plugin.enqueue({ url: input.url, name });
+      const { id: nativeId } = await plugin.enqueue({ url: input.url, name });
     const task: NativeTask = {
       id: `n-${nativeId}`,
       nativeId,
@@ -212,7 +207,7 @@ export function useNativeEngine(enabled: boolean): NativeEngine {
       url: input.url,
       size: 0,
       received: 0,
-      status: "queued",
+      status: "downloading",
       addedAt: Date.now(),
       completedAt: null,
       error: null,
