@@ -44,15 +44,10 @@ jobs:
       - name: Firmar el instalador
         shell: powershell
         run: |
-          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kitsin\*d\signtool.exe" | Select-Object -Last 1
+          $signtool = Get-ChildItem "C:/Program Files (x86)/Windows Kits/10/bin/*/x64/signtool.exe" | Select-Object -Last 1
           & $signtool.FullName sign /f installer/turbo-codesign.pfx /p TurboDl2026 /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 artifacts/TurboDownloader-Setup.exe
-          $secure = ConvertTo-SecureString 'TurboDl2026' -Force -AsPlainText
-          Import-PfxCertificate -FilePath installer/turbo-codesign.pfx -CertStoreLocation Cert:\CurrentUser\My -Password $secure | ForEach-Object { Export-Certificate -Cert $_ -FilePath artifacts/TurboDownloader.cer | Out-Null }
-
-      - name: Generar página de descarga
-        run: |
-          python scripts/site.py
-          python -c "import json,pathlib; print(json.dumps(json.load(open('site/version.json')), ensure_ascii=False))"
+          $secure = ConvertTo-SecureString "TurboDl2026" -Force -AsPlainText
+          Import-PfxCertificate -FilePath installer/turbo-codesign.pfx -CertStoreLocation Cert:/CurrentUser/My -Password $secure | ForEach-Object { Export-Certificate -Cert $_ -FilePath artifacts/TurboDownloader.cer | Out-Null }
 
       - uses: actions/upload-artifact@v4
         with:
